@@ -1,0 +1,52 @@
+/*
+ * Design tokens: the single source of the app's look (docs/UI-STANDARDS.md).
+ * Components use these variables only. Never hard-code a color, font, radius or spacing value in
+ * a component; add or change a token here, and record why in UI-STANDARDS.md.
+ */
+/*
+ * Light first, then dark. Which one shows follows Settings > Appearance > Theme: the main process
+ * sets Electron's nativeTheme.themeSource ("system", "light" or "dark"), and that drives
+ * prefers-color-scheme here. Every color needs a value in both palettes.
+ */
+:root {
+  color-scheme: light;
+  --color-bg: #f7f7f8;
+  --color-surface: #ffffff;
+  --color-text: #1c1c1f;
+  --color-muted: #61616b;
+  --color-border: #dcdce0;
+  --color-accent: #0f766e;
+  --color-accent-text: #ffffff;
+  --color-danger: #c62828;
+  --color-success: #2e7d32;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-bg: #141417;
+    --color-surface: #1d1d22;
+    --color-text: #ececf1;
+    --color-muted: #a0a0ab;
+    --color-border: #2e2e36;
+    --color-accent: #2dd4bf;
+    --color-accent-text: #0d0d10;
+    --color-danger: #ef5350;
+    --color-success: #66bb6a;
+  }
+}
+
+:root {
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-size: 14px;
+  --radius: 8px;
+  /* Spacing: multiples of one unit. Use var(--space-N), never raw pixel gaps. */
+  --space-1: calc(4px * 1);
+  --space-2: calc(4px * 2);
+  --space-3: calc(4px * 3);
+  --space-4: calc(4px * 4);
+  --space-6: calc(4px * 6);
+  --nav-width: 220px;
+  --focus-ring: 0 0 0 2px var(--color-accent);
+  --motion: 150ms;
+}
