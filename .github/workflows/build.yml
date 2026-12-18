@@ -68,7 +68,8 @@ jobs:
           if [ "${{ matrix.os }}" = "macos" ] && [ -z "${CSC_LINK:-}" ]; then
             # Unsigned: ad-hoc sign so Apple Silicon Macs will open it (right-click > Open the first time).
             export CSC_IDENTITY_AUTO_DISCOVERY=false
-            args+=("-c.mac.identity=-")
+            # Hardened runtime is for notarized builds; with an ad-hoc signature it can stop the app launching.
+            args+=("-c.mac.identity=-" "-c.mac.hardenedRuntime=false")
             echo "::warning::Building the macOS app unsigned (docs/RELEASING.md)."
           fi
           if [ "${{ matrix.os }}" = "windows" ] && [ -z "${WIN_CSC_LINK:-}" ]; then
