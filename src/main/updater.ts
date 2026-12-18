@@ -93,6 +93,7 @@ export class Updater {
 
   async install() {
     if (this.state.status === "available" && this.state.downloadUrl) await shell.openExternal(this.state.downloadUrl);
-    else if (this.state.status === "ready") this.updater.quitAndInstall();
+    // Silent, then reopen the app: without these the Windows installer shows its full setup wizard.
+    else if (this.state.status === "ready") this.updater.quitAndInstall(true, true);
   }
 }
