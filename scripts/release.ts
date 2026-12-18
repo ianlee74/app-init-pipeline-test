@@ -66,7 +66,7 @@ step("npm", "test");
 step("npx", "electron-vite", "build");
 const builderArgs = ["electron-builder", "--publish", "never", `-c.extraMetadata.version=${version}`];
 // Unsigned macOS builds are ad-hoc signed so Apple Silicon will open them (docs/RELEASING.md).
-if (process.platform === "darwin" && !process.env.CSC_LINK) builderArgs.push("-c.mac.identity=-");
+if (process.platform === "darwin" && !process.env.CSC_LINK) builderArgs.push("-c.mac.identity=-", "-c.mac.hardenedRuntime=false");
 step("npx", ...builderArgs);
 
 const out = path.join(import.meta.dirname, "..", "release");
