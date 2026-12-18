@@ -9,7 +9,7 @@ does today, using the exact names you see on screen.
 
 The menu on the left has three pages:
 
-- **Home**: where you start.
+- **Home**: where you begin.
 - **Settings**: appearance, AI providers, updates and version information.
 - **Help**: this guide.
 
